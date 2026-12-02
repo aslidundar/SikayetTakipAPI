@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Şikayet Detay</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+    <div class="top-bar">
+        <h2>Vatandaş Şikayet Takip Sistemi</h2>
+        <div class="user-info">
+            <span id="kullaniciAdSoyad"></span> (<span id="kullaniciRol"></span>)
+            <button class="btn-logout" onclick="cikisYap()">Çıkış</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="btn-geri" onclick="geriDon()">← Listeye Dön</button>
+
+        <div class="detay-card">
+            <h2 id="detayBaslik"></h2>
+
+            <div style="margin-bottom:20px;">
+                <button id="destekBtn" class="btn-primary" style="background:#e74c3c;" onclick="destekleTikla()">
+                    🤍 Destekle
+                </button>
+                <span id="destekSayisiText" style="margin-left:10px; font-size:14px; color:#7a8699;"></span>
+            </div>
+
+            <div class="detay-row">
+                <div class="label">Durum</div>
+                <div class="value"><span id="detayDurum" class="durum-badge"></span></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Açıklama</div>
+                <div class="value" id="detayAciklama"></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Konum</div>
+                <div class="value" id="detayKonum"></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Departman</div>
+                <div class="value" id="detayDepartman"></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Oluşturan</div>
+                <div class="value" id="detayOlusturan"></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Atanan Personel</div>
+                <div class="value" id="detayPersonel"></div>
+            </div>
+            <div class="detay-row">
+                <div class="label">Oluşturma Tarihi</div>
+                <div class="value" id="detayTarih"></div>
+            </div>
+
+            <div class="yonetim-panel" id="yonetimPaneli" style="display:none">
+                <h3>Durum Güncelle</h3>
+                <div class="form-inline">
+                    <select id="yeniDurumSelect">
+                        <option value="Yeni">Yeni</option>
+                        <option value="Inceleniyor">İnceleniyor</option>
+                        <option value="Cozuldu">Çözüldü</option>
+                        <option value="Kapatildi">Kapatıldı</option>
+                    </select>
+                    <button class="btn-primary" onclick="durumGuncelle()">Güncelle</button>
+                </div>
+            </div>
+
+            <div class="yonetim-panel" id="atamaPaneli" style="display:none">
+                <h3>Personel Ata</h3>
+                <div class="form-inline">
+                    <select id="personelSelect">
+                        <option value="">Personel seçin</option>
+                    </select>
+                    <button class="btn-primary" onclick="personelAta()">Ata</button>
+                </div>
+            </div>
+
+            <div class="yonetim-panel" id="haritaPaneli" style="display:none">
+                <h3>Şikayet Konumu</h3>
+                <div id="detayHarita" style="height:300px; border-radius:8px; border:1px solid #ddd;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="js/sikayet-detay.js"></script>
+</body>
+</html>

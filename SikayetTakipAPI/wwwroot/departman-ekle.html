@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Departman Yönetimi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <h2>Vatandaş Şikayet Takip Sistemi</h2>
+        <div class="user-info">
+            <span id="kullaniciAdSoyad"></span> (<span id="kullaniciRol"></span>)
+            <button class="btn-logout" onclick="cikisYap()">Çıkış</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="btn-geri" onclick="geriDon()">← Listeye Dön</button>
+
+        <div class="form-card">
+            <h2>Yeni Departman Ekle</h2>
+            <form id="departmanForm">
+                <div class="form-group">
+                    <label>Departman Adı</label>
+                    <input type="text" id="departmanAdInput" required placeholder="Örn: Su ve Kanalizasyon">
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="departmanKategoriSelect" required>
+                        <option value="">Kategori seçin</option>
+                        <option value="Saha ve Çevre Hizmetleri">Saha ve Çevre Hizmetleri</option>
+                        <option value="Toplumsal ve Sosyal Hizmetler">Toplumsal ve Sosyal Hizmetler</option>
+                        <option value="Genel ve İdari İşler">Genel ve İdari İşler</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-login">Ekle</button>
+            </form>
+        </div>
+
+        <div class="form-card" style="margin-top:20px;">
+            <h2>Mevcut Departmanlar</h2>
+            <div id="departmanListesi"></div>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/departman-ekle.js"></script>
+</body>
+</html>

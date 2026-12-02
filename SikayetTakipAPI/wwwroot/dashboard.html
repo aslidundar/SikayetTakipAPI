@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Vatandaş Şikayet Takip Sistemi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--yuzey);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+            text-align: center;
+            border-top: 3px solid var(--aksan);
+        }
+
+            .stat-card .sayi {
+                font-size: 32px;
+                font-weight: 700;
+                font-family: 'Space Grotesk', sans-serif;
+                color: var(--lacivert);
+            }
+
+            .stat-card .etiket {
+                font-size: 13px;
+                color: var(--metin-soluk);
+                margin-top: 6px;
+                letter-spacing: 0.3px;
+            }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: var(--yuzey);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+        }
+
+            .chart-card h3 {
+                font-size: 15px;
+                color: var(--lacivert);
+                margin-bottom: 16px;
+            }
+
+        .son-sikayetler {
+            background: var(--yuzey);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+        }
+
+            .son-sikayetler h3 {
+                font-size: 15px;
+                color: var(--lacivert);
+                margin-bottom: 16px;
+            }
+
+        .son-sikayet-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .son-sikayet-item:last-child {
+                border-bottom: none;
+            }
+
+            .son-sikayet-item .baslik {
+                font-size: 14px;
+                color: var(--metin);
+            }
+
+            .son-sikayet-item .tarih {
+                font-size: 12px;
+                color: var(--metin-soluk);
+            }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h2>Vatandaş Şikayet Takip Sistemi</h2>
+        <div class="user-info">
+            <span id="kullaniciAdSoyad"></span> (<span id="kullaniciRol"></span>)
+            <button class="btn-logout" onclick="cikisYap()">Çıkış</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="btn-geri" onclick="geriDon()">← Şikayet Listesine Dön</button>
+
+        <h2 style="color:var(--lacivert); margin-bottom:20px;">Dashboard</h2>
+
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h3>Duruma Göre Dağılım</h3>
+                <canvas id="durumChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Departmana Göre Dağılım</h3>
+                <canvas id="departmanChart"></canvas>
+            </div>
+        </div>
+
+        <div class="son-sikayetler">
+            <h3>Son Eklenen Şikayetler</h3>
+            <div id="sonSikayetlerListe"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

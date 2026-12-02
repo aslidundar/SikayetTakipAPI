@@ -1,0 +1,510 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --zemin: #EEF1F4;
+    --yuzey: #FFFFFF;
+    --lacivert: #0E2A47;
+    --lacivert-koyu: #081A2E;
+    --aksan: #D64526;
+    --aksan-koyu: #B33A1F;
+    --metin: #1B2430;
+    --metin-soluk: #66707C;
+    --border: #DDE3E9;
+    --durum-yeni: #3B82C4;
+    --durum-inceleniyor: #E3A008;
+    --durum-cozuldu: #1F9D6C;
+    --durum-kapatildi: #6B7785;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+h1, h2, h3, .top-bar h2, .login-container h1, .detay-card h2, .form-card h2 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+body {
+    background: var(--zemin);
+    min-height: 100vh;
+    color: var(--metin);
+}
+
+    /* ---------- LOGIN / REGISTER SAYFASI ---------- */
+    body.login-body {
+        background: radial-gradient(circle at 20% 20%, #163a5f 0%, var(--lacivert-koyu) 60%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+.login-container {
+    background: var(--yuzey);
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(8, 26, 46, 0.35);
+    width: 380px;
+    border-top: 4px solid var(--aksan);
+}
+
+    .login-container h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--lacivert);
+        margin-bottom: 5px;
+        text-align: center;
+    }
+
+    .login-container p.subtitle {
+        text-align: center;
+        color: var(--metin-soluk);
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: var(--metin);
+        font-weight: 600;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.15s;
+    }
+
+        .form-group input:focus {
+            border-color: var(--lacivert);
+        }
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: var(--lacivert);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+    .btn-login:hover {
+        background: var(--lacivert-koyu);
+    }
+
+.error-message {
+    background: #FBEAE7;
+    color: var(--aksan-koyu);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+    .error-message.show {
+        display: block;
+    }
+
+/* ---------- ÜST BAR (tüm iç sayfalarda) ---------- */
+.top-bar {
+    background: var(--lacivert);
+    color: #fff;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(8, 26, 46, 0.25);
+    border-bottom: 3px solid var(--aksan);
+}
+
+    .top-bar h2 {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    .top-bar .user-info {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #C7D2DE;
+    }
+
+        .top-bar .user-info span {
+            font-weight: 600;
+            color: #fff;
+        }
+
+.btn-logout {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+    .btn-logout:hover {
+        background: rgba(255,255,255,0.12);
+    }
+
+.container {
+    max-width: 1140px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ---------- ŞİKAYET LİSTESİ (kontroller) ---------- */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: var(--aksan);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+    .btn-primary:hover {
+        background: var(--aksan-koyu);
+    }
+
+select#durumFiltre, select#aramaInput, input#aramaInput {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    font-size: 14px;
+    background: var(--yuzey);
+}
+
+/* ---------- ŞİKAYET KART GRID ---------- */
+.sikayet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.sikayet-card {
+    background: var(--yuzey);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(8, 26, 46, 0.05);
+    overflow: hidden;
+    display: flex;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+    .sikayet-card:hover {
+        box-shadow: 0 6px 20px rgba(8, 26, 46, 0.12);
+        transform: translateY(-2px);
+    }
+
+.sikayet-card-serit {
+    width: 6px;
+    flex-shrink: 0;
+}
+
+.sikayet-card-icerik {
+    padding: 18px 18px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sikayet-card-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.kategori-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--metin-soluk);
+}
+
+.sikayet-card-baslik {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--metin);
+    line-height: 1.35;
+}
+
+.sikayet-card-alt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--metin-soluk);
+}
+
+.destek-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+}
+
+/* ---------- Genel tablo (dashboard/liste dışı yerlerde kullanılabilir) ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--yuzey);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+}
+
+thead {
+    background: var(--lacivert);
+    color: #fff;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+    tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    tbody tr:hover {
+        background: #F5F7FA;
+    }
+
+.empty-row {
+    text-align: center;
+    color: var(--metin-soluk);
+    padding: 40px;
+}
+
+.durum-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.durum-Yeni {
+    background: var(--durum-yeni);
+}
+
+.durum-Inceleniyor {
+    background: var(--durum-inceleniyor);
+}
+
+.durum-Cozuldu {
+    background: var(--durum-cozuldu);
+}
+
+.durum-Kapatildi {
+    background: var(--durum-kapatildi);
+}
+
+.btn-detay {
+    background: var(--zemin);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lacivert);
+    transition: background 0.15s;
+}
+
+    .btn-detay:hover {
+        background: #E5EAEF;
+    }
+
+/* ---------- ŞİKAYET DETAY SAYFASI ---------- */
+.btn-geri {
+    background: var(--yuzey);
+    border: 1.5px solid var(--border);
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lacivert);
+}
+
+    .btn-geri:hover {
+        background: var(--zemin);
+    }
+
+.detay-card {
+    background: var(--yuzey);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+    max-width: 720px;
+    border-top: 4px solid var(--aksan);
+}
+
+    .detay-card h2 {
+        color: var(--lacivert);
+        margin-bottom: 20px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+.detay-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+    .detay-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .detay-row .label {
+        width: 170px;
+        flex-shrink: 0;
+        font-weight: 600;
+        color: var(--metin-soluk);
+        font-size: 13px;
+        letter-spacing: 0.3px;
+        padding-top: 2px;
+    }
+
+    .detay-row .value {
+        flex: 1;
+        font-size: 15px;
+        color: var(--metin);
+    }
+
+.yonetim-panel {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 2px solid var(--border);
+}
+
+    .yonetim-panel h3 {
+        font-size: 15px;
+        margin-bottom: 14px;
+        color: var(--lacivert);
+        font-weight: 700;
+    }
+
+    .yonetim-panel .form-inline {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .yonetim-panel select, .yonetim-panel input {
+        padding: 9px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .yonetim-panel input {
+        flex: 1;
+        max-width: 200px;
+    }
+
+#destekBtn {
+    border-radius: 24px;
+    padding: 9px 18px;
+}
+
+/* ---------- YENİ ŞİKAYET FORMU ---------- */
+.form-card {
+    background: var(--yuzey);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(8, 26, 46, 0.06);
+    max-width: 600px;
+    border-top: 4px solid var(--aksan);
+}
+
+    .form-card h2 {
+        color: var(--lacivert);
+        margin-bottom: 22px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .form-card textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 100px;
+        outline: none;
+    }
+
+    .form-card select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        background: var(--yuzey);
+    }
+
+#departmanListesi li {
+    padding: 10px 14px;
+    background: var(--zemin);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--metin);
+}

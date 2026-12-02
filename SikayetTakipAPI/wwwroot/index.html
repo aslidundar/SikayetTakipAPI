@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş - Vatandaş Şikayet Takip Sistemi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <h1>Vatandaş Şikayet Takip Sistemi</h1>
+        <p class="subtitle">Adana Büyükşehir Belediyesi</p>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" id="email" required placeholder="ornek@adana.bel.tr">
+            </div>
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" id="sifre" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-login">Giriş Yap</button>
+        </form>
+    </div>
+
+    <p style="text-align:center; margin-top:16px; font-size:13px;">
+        Hesabınız yok mu? <a href="register.html" style="color:#2a5298;">Kayıt olun</a>
+    </p>
+
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const sifre = document.getElementById("sifre").value;
+            const errorBox = document.getElementById("errorMessage");
+            errorBox.classList.remove("show");
+
+            try {
+                const response = await fetch("/api/Auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, sifre })
+                });
+
+                if (!response.ok) {
+                    const hata = await response.json();
+                    errorBox.textContent = hata.mesaj || "Giriş başarısız.";
+                    errorBox.classList.add("show");
+                    return;
+                }
+
+                const data = await response.json();
+                tokenKaydet(data);
+                window.location.href = "sikayetler.html";
+
+            } catch (err) {
+                errorBox.textContent = "Sunucuya bağlanılamadı.";
+                errorBox.classList.add("show");
+            }
+        });
+    </script>
+</body>
+</html>
